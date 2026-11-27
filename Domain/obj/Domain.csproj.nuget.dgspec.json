@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\Domain\\Domain.csproj": {}
+    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\Domain\\Domain.csproj": {
+    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\Vali\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Vali\\AppData\\Roaming\\NuGet\\NuGet.Config"

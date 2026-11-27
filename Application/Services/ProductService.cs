@@ -2,6 +2,7 @@ using System.Net;
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -62,9 +63,9 @@ public class ProductService(IProductRepository productRepository) : IProductServ
         : new ApiResponse<GetProductDto>(HttpStatusCode.NotFound, "No product with given id.");
     }
 
-    public async Task<ApiResponse<List<GetProductDto>>> GetProductsAsync()
+    public async Task<ApiResponse<List<GetProductDto>>> GetProductsAsync(ProductFilter filter)
     {
-        var products = await repository.GetProductsAsync();
+        var products = await repository.GetProductsAsync(filter);
         var res = products.Select(v => new GetProductDto()
         {
             Id = v.Id,
@@ -88,9 +89,9 @@ public class ProductService(IProductRepository productRepository) : IProductServ
         return new ApiResponse<List<GetProductDto>>(HttpStatusCode.OK, "List of products by category.", res);
     }
 
-    public async Task<ApiResponse<int>> GetAmountOfProductsAsync()
+    public async Task<ApiResponse<int>> GetAmountOfProductsAsync(ProductFilter filter)
     {
-        var res = await repository.GetAmountOfProductsAsync();
+        var res = await repository.GetAmountOfProductsAsync(filter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Amount of products.", res);
     }
 

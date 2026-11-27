@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -46,9 +47,21 @@ public class ProductRepository(ApplicationDbContext appDbContext) : IProductRepo
         return product ?? new();
     }
 
-    public async Task<List<Products>> GetProductsAsync()
+    public async Task<List<Products>> GetProductsAsync(ProductFilter filter)
     {
-        return await _context.Products.ToListAsync();
+        var products = _context.Products.AsNoTracking().AsQueryable();
+
+        if (filter.CategoryId.HasValue)
+        {
+            products = products.Where(x => x.CategoryId == filter.CategoryId);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            products = products.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+        }
+
+        return await products.ToListAsync();
     }
 
     public async Task<List<Products>> GetProductsByCategoryAsync(int categoryId)
@@ -56,9 +69,21 @@ public class ProductRepository(ApplicationDbContext appDbContext) : IProductRepo
         return await _context.Products.Where(x => x.CategoryId == categoryId).ToListAsync();
     }
 
-    public async Task<int> GetAmountOfProductsAsync()
+    public async Task<int> GetAmountOfProductsAsync(ProductFilter filter)
     {
-        return await _context.Products.CountAsync();
+        var products = _context.Products.AsNoTracking().AsQueryable();
+
+        if (filter.CategoryId.HasValue)
+        {
+            products = products.Where(x => x.CategoryId == filter.CategoryId);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            products = products.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+        }
+
+        return await products.CountAsync();
     }
 
     public async Task<int> GetAmountOfProductsByCategoryAsync(int categoryId)

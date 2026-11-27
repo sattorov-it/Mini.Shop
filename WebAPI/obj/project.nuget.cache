@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "jrw9VO4jQh4=",
+  "dgSpecHash": "7P7InKUe15A=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\WebAPI\\WebAPI.csproj",
+  "projectFilePath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\WebAPI\\WebAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Vali\\.nuget\\packages\\dapper\\2.1.89\\dapper.2.1.89.nupkg.sha512",
     "C:\\Users\\Vali\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",

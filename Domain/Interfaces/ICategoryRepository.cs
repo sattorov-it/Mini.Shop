@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Models;
 
 namespace Domain.Interfaces;
@@ -8,6 +9,6 @@ public interface ICategoryRepository
     Task<bool> UpdateCategoryAsync(Category category);
     Task<bool> DeleteCategoryAsync(int id);
     Task<Category> GetCategoryAsync(int id);
-    Task<List<Category>> GetCategorysAsync();
-    Task<int> GetAmountOfCategorysAsync();
+    Task<List<Category>> GetCategorysAsync(CategoryFilter filter);
+    Task<int> GetAmountOfCategorysAsync(CategoryFilter filter);
 }

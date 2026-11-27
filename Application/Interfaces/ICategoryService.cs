@@ -1,5 +1,6 @@
 using Application.DTOs;
 using Application.Responses;
+using Domain.Filters;
 namespace Application.Interfaces;
 
 public interface ICategoryService
@@ -8,6 +9,6 @@ public interface ICategoryService
     Task<ApiResponse<bool>> UpdateCategoryAsync(UpdateCategoryDto dto);
     Task<ApiResponse<bool>> DeleteCategoryAsync(int id);
     Task<ApiResponse<GetCategoryDto>> GetCategoryAsync(int id);
-    Task<ApiResponse<List<GetCategoryDto>>> GetCategorysAsync();
-    Task<ApiResponse<int>> GetAmountOfCategorysAsync();
+    Task<ApiResponse<List<GetCategoryDto>>> GetCategorysAsync(CategoryFilter filter);
+    Task<ApiResponse<int>> GetAmountOfCategorysAsync(CategoryFilter filter);
 }

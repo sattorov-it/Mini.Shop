@@ -19,6 +19,5 @@ public class Products
     [ForeignKey("Category")]
     public int CategoryId { get; set; }
 
-    // Navigation property
     public Category Category { get; set; } = null!;
 }

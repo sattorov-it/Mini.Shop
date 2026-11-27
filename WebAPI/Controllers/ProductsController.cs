@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -12,9 +13,9 @@ public class ProductsController(IProductService productService) : ControllerBase
     private IProductService service = productService;
 
     [HttpGet]
-    public async Task<ApiResponse<List<GetProductDto>>> GetProducts()
+    public async Task<ApiResponse<List<GetProductDto>>> GetProducts([FromQuery] ProductFilter filter)
     {
-        return await service.GetProductsAsync();
+        return await service.GetProductsAsync(filter);
     }
 
     [HttpGet("{id:int}")]
@@ -48,9 +49,9 @@ public class ProductsController(IProductService productService) : ControllerBase
     }
 
     [HttpGet("amount")]
-    public async Task<ApiResponse<int>> GetAmountOfProducts()
+    public async Task<ApiResponse<int>> GetAmountOfProducts([FromQuery] ProductFilter filter)
     {
-        return await service.GetAmountOfProductsAsync();
+        return await service.GetAmountOfProductsAsync(filter);
     }
 
     [HttpGet("amount/by-category/{categoryId:int}")]

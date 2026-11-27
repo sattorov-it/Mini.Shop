@@ -1,3 +1,4 @@
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -44,13 +45,37 @@ public class CategoryRepository(ApplicationDbContext appDbContext) : ICategoryRe
         return category ?? new();
     }
 
-    public async Task<List<Category>> GetCategorysAsync()
+    public async Task<List<Category>> GetCategorysAsync(CategoryFilter filter)
     {
-        return await _context.Categories.ToListAsync();
+        var categories = _context.Categories.AsNoTracking().AsQueryable();
+
+        if (filter.HasProducts.HasValue)
+        {
+            categories = categories.Where(x => x.Products.Any() == filter.HasProducts.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            categories = categories.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+        }
+
+        return await categories.ToListAsync();
     }
 
-    public async Task<int> GetAmountOfCategorysAsync()
+    public async Task<int> GetAmountOfCategorysAsync(CategoryFilter filter)
     {
-        return await _context.Categories.CountAsync();
+        var categories = _context.Categories.AsNoTracking().AsQueryable();
+
+        if (filter.HasProducts.HasValue)
+        {
+            categories = categories.Where(x => x.Products.Any() == filter.HasProducts.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            categories = categories.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+        }
+
+        return await categories.CountAsync();
     }
 }

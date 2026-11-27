@@ -13,6 +13,5 @@ public class Category
     [MaxLength(100)]
     public string Name { get; set; } = null!;
 
-    // Navigation property
     public List<Products> Products { get; set; } = new();
 }

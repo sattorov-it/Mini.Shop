@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "RLrJMvJc5HA=",
+  "dgSpecHash": "7P1dwTpOysU=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Vali\\Desktop\\PROJECT\\MiniShop.Net\\Infractructure\\Infractructure.csproj",
+  "projectFilePath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\Infractructure.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Vali\\.nuget\\packages\\dapper\\2.1.89\\dapper.2.1.89.nupkg.sha512",
     "C:\\Users\\Vali\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",

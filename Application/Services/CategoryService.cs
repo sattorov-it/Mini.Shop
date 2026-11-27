@@ -2,6 +2,7 @@ using System.Net;
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 
@@ -56,9 +57,9 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         : new ApiResponse<GetCategoryDto>(HttpStatusCode.NotFound, "No category with given id.");
     }
 
-    public async Task<ApiResponse<List<GetCategoryDto>>> GetCategorysAsync()
+    public async Task<ApiResponse<List<GetCategoryDto>>> GetCategorysAsync(CategoryFilter filter)
     {
-        var categories = await repository.GetCategorysAsync();
+        var categories = await repository.GetCategorysAsync(filter);
         var res = categories.Select(v => new GetCategoryDto()
         {
             Id = v.Id,
@@ -67,9 +68,9 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         return new ApiResponse<List<GetCategoryDto>>(HttpStatusCode.OK, "List of categories.", res);
     }
 
-    public async Task<ApiResponse<int>> GetAmountOfCategorysAsync()
+    public async Task<ApiResponse<int>> GetAmountOfCategorysAsync(CategoryFilter filter)
     {
-        var res = await repository.GetAmountOfCategorysAsync();
+        var res = await repository.GetAmountOfCategorysAsync(filter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Amount of categories.", res);
     }
 }

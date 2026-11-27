@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -12,9 +13,9 @@ public class CategoriesController(ICategoryService categoryService) : Controller
     private ICategoryService service = categoryService;
 
     [HttpGet]
-    public async Task<ApiResponse<List<GetCategoryDto>>> GetCategorys()
+    public async Task<ApiResponse<List<GetCategoryDto>>> GetCategorys([FromQuery] CategoryFilter filter)
     {
-        return await service.GetCategorysAsync();
+        return await service.GetCategorysAsync(filter);
     }
 
     [HttpGet("{id:int}")]
@@ -42,8 +43,8 @@ public class CategoriesController(ICategoryService categoryService) : Controller
     }
 
     [HttpGet("amount")]
-    public async Task<ApiResponse<int>> GetAmountOfCategorys()
+    public async Task<ApiResponse<int>> GetAmountOfCategorys([FromQuery] CategoryFilter filter)
     {
-        return await service.GetAmountOfCategorysAsync();
+        return await service.GetAmountOfCategorysAsync(filter);
     }
 }
