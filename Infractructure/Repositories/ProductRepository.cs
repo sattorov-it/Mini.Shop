@@ -47,7 +47,7 @@ public class ProductRepository(ApplicationDbContext appDbContext) : IProductRepo
         return product ?? new();
     }
 
-    public async Task<List<Products>> GetProductsAsync(ProductFilter filter)
+    public async Task<(List<Products> Products, int TotalRecords)> GetProductsAsync(ProductFilter filter)
     {
         var products = _context.Products.AsNoTracking().AsQueryable();
 
@@ -61,7 +61,30 @@ public class ProductRepository(ApplicationDbContext appDbContext) : IProductRepo
             products = products.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
         }
 
-        return await products.ToListAsync();
+        if (filter.MinPrice.HasValue)
+        {
+            products = products.Where(x => x.Price >= filter.MinPrice.Value);
+        }
+
+        if (filter.MaxPrice.HasValue)
+        {
+            products = products.Where(x => x.Price <= filter.MaxPrice.Value);
+        }
+
+        var totalRecords = await products.CountAsync();
+        var offset = ((long)filter.Page - 1) * filter.PageSize;
+        if (offset > int.MaxValue)
+        {
+            return (new List<Products>(), totalRecords);
+        }
+
+        var pageProducts = await products
+            .OrderBy(x => x.Id)
+            .Skip((int)offset)
+            .Take(filter.PageSize)
+            .ToListAsync();
+
+        return (pageProducts, totalRecords);
     }
 
     public async Task<List<Products>> GetProductsByCategoryAsync(int categoryId)
@@ -81,6 +104,16 @@ public class ProductRepository(ApplicationDbContext appDbContext) : IProductRepo
         if (!string.IsNullOrWhiteSpace(filter.Name))
         {
             products = products.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
+        }
+
+        if (filter.MinPrice.HasValue)
+        {
+            products = products.Where(x => x.Price >= filter.MinPrice.Value);
+        }
+
+        if (filter.MaxPrice.HasValue)
+        {
+            products = products.Where(x => x.Price <= filter.MaxPrice.Value);
         }
 
         return await products.CountAsync();

@@ -9,7 +9,7 @@ public interface IProductRepository
     Task<bool> UpdateProductsAsync(Products product);
     Task<bool> DeleteProductsAsync(int id);
     Task<Products> GetProductsAsync(int id);
-    Task<List<Products>> GetProductsAsync(ProductFilter filter);
+    Task<(List<Products> Products, int TotalRecords)> GetProductsAsync(ProductFilter filter);
     Task<List<Products>> GetProductsByCategoryAsync(int categoryId);
     Task<int> GetAmountOfProductsAsync(ProductFilter filter);
     Task<int> GetAmountOfProductsByCategoryAsync(int categoryId);

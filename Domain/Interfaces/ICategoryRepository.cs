@@ -9,6 +9,6 @@ public interface ICategoryRepository
     Task<bool> UpdateCategoryAsync(Category category);
     Task<bool> DeleteCategoryAsync(int id);
     Task<Category> GetCategoryAsync(int id);
-    Task<List<Category>> GetCategorysAsync(CategoryFilter filter);
+    Task<(List<Category> Categories, int TotalRecords)> GetCategorysAsync(CategoryFilter filter);
     Task<int> GetAmountOfCategorysAsync(CategoryFilter filter);
 }

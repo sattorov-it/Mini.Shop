@@ -13,7 +13,7 @@ public class ProductsController(IProductService productService) : ControllerBase
     private IProductService service = productService;
 
     [HttpGet]
-    public async Task<ApiResponse<List<GetProductDto>>> GetProducts([FromQuery] ProductFilter filter)
+    public async Task<PagedResponse<List<GetProductDto>>> GetProducts([FromQuery] ProductFilter filter)
     {
         return await service.GetProductsAsync(filter);
     }
@@ -25,9 +25,10 @@ public class ProductsController(IProductService productService) : ControllerBase
     }
 
     [HttpGet("by-category/{categoryId:int}")]
-    public async Task<ApiResponse<List<GetProductDto>>> GetProductsByCategory(int categoryId)
+    public async Task<PagedResponse<List<GetProductDto>>> GetProductsByCategory(int categoryId, [FromQuery] ProductFilter filter)
     {
-        return await service.GetProductsByCategoryAsync(categoryId);
+        filter.CategoryId = categoryId;
+        return await service.GetProductsAsync(filter);
     }
 
     [HttpPost]

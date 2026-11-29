@@ -45,7 +45,7 @@ public class CategoryRepository(ApplicationDbContext appDbContext) : ICategoryRe
         return category ?? new();
     }
 
-    public async Task<List<Category>> GetCategorysAsync(CategoryFilter filter)
+    public async Task<(List<Category> Categories, int TotalRecords)> GetCategorysAsync(CategoryFilter filter)
     {
         var categories = _context.Categories.AsNoTracking().AsQueryable();
 
@@ -59,7 +59,20 @@ public class CategoryRepository(ApplicationDbContext appDbContext) : ICategoryRe
             categories = categories.Where(x => x.Name.ToLower().Contains(filter.Name.ToLower()));
         }
 
-        return await categories.ToListAsync();
+        var totalRecords = await categories.CountAsync();
+        var offset = ((long)filter.Page - 1) * filter.PageSize;
+        if (offset > int.MaxValue)
+        {
+            return (new List<Category>(), totalRecords);
+        }
+
+        var pageCategories = await categories
+            .OrderBy(x => x.Id)
+            .Skip((int)offset)
+            .Take(filter.PageSize)
+            .ToListAsync();
+
+        return (pageCategories, totalRecords);
     }
 
     public async Task<int> GetAmountOfCategorysAsync(CategoryFilter filter)

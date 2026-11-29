@@ -13,7 +13,7 @@ public class CategoriesController(ICategoryService categoryService) : Controller
     private ICategoryService service = categoryService;
 
     [HttpGet]
-    public async Task<ApiResponse<List<GetCategoryDto>>> GetCategorys([FromQuery] CategoryFilter filter)
+    public async Task<PagedResponse<List<GetCategoryDto>>> GetCategorys([FromQuery] CategoryFilter filter)
     {
         return await service.GetCategorysAsync(filter);
     }

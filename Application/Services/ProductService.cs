@@ -63,9 +63,13 @@ public class ProductService(IProductRepository productRepository) : IProductServ
         : new ApiResponse<GetProductDto>(HttpStatusCode.NotFound, "No product with given id.");
     }
 
-    public async Task<ApiResponse<List<GetProductDto>>> GetProductsAsync(ProductFilter filter)
+    public async Task<PagedResponse<List<GetProductDto>>> GetProductsAsync(ProductFilter? filter)
     {
-        var products = await repository.GetProductsAsync(filter);
+        filter ??= new ProductFilter();
+        filter.Page = Math.Max(1, filter.Page);
+        filter.PageSize = Math.Clamp(filter.PageSize, 1, 100);
+
+        var (products, totalRecords) = await repository.GetProductsAsync(filter);
         var res = products.Select(v => new GetProductDto()
         {
             Id = v.Id,
@@ -73,7 +77,15 @@ public class ProductService(IProductRepository productRepository) : IProductServ
             Price = v.Price,
             CategoryId = v.CategoryId
         }).ToList();
-        return new ApiResponse<List<GetProductDto>>(HttpStatusCode.OK, "List of products.", res);
+        var totalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize);
+        return new PagedResponse<List<GetProductDto>>()
+        {
+            Data = res,
+            Page = filter.Page,
+            PageSize = filter.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = totalPages
+        };
     }
 
     public async Task<ApiResponse<List<GetProductDto>>> GetProductsByCategoryAsync(int categoryId)

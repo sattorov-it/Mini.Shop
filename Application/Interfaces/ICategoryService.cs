@@ -9,6 +9,6 @@ public interface ICategoryService
     Task<ApiResponse<bool>> UpdateCategoryAsync(UpdateCategoryDto dto);
     Task<ApiResponse<bool>> DeleteCategoryAsync(int id);
     Task<ApiResponse<GetCategoryDto>> GetCategoryAsync(int id);
-    Task<ApiResponse<List<GetCategoryDto>>> GetCategorysAsync(CategoryFilter filter);
+    Task<PagedResponse<List<GetCategoryDto>>> GetCategorysAsync(CategoryFilter? filter);
     Task<ApiResponse<int>> GetAmountOfCategorysAsync(CategoryFilter filter);
 }

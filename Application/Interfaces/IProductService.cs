@@ -10,7 +10,7 @@ public interface IProductService
     Task<ApiResponse<bool>> UpdateProductsAsync(UpdateProductDto dto);
     Task<ApiResponse<bool>> DeleteProductsAsync(int id);
     Task<ApiResponse<GetProductDto>> GetProductsAsync(int id);
-    Task<ApiResponse<List<GetProductDto>>> GetProductsAsync(ProductFilter filter);
+    Task<PagedResponse<List<GetProductDto>>> GetProductsAsync(ProductFilter? filter);
     Task<ApiResponse<List<GetProductDto>>> GetProductsByCategoryAsync(int categoryId);
     Task<ApiResponse<int>> GetAmountOfProductsAsync(ProductFilter filter);
     Task<ApiResponse<int>> GetAmountOfProductsByCategoryAsync(int categoryId);

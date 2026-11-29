@@ -57,15 +57,27 @@ public class CategoryService(ICategoryRepository categoryRepository) : ICategory
         : new ApiResponse<GetCategoryDto>(HttpStatusCode.NotFound, "No category with given id.");
     }
 
-    public async Task<ApiResponse<List<GetCategoryDto>>> GetCategorysAsync(CategoryFilter filter)
+    public async Task<PagedResponse<List<GetCategoryDto>>> GetCategorysAsync(CategoryFilter? filter)
     {
-        var categories = await repository.GetCategorysAsync(filter);
+        filter ??= new CategoryFilter();
+        filter.Page = Math.Max(1, filter.Page);
+        filter.PageSize = Math.Clamp(filter.PageSize, 1, 100);
+
+        var (categories, totalRecords) = await repository.GetCategorysAsync(filter);
         var res = categories.Select(v => new GetCategoryDto()
         {
             Id = v.Id,
             Name = v.Name
         }).ToList();
-        return new ApiResponse<List<GetCategoryDto>>(HttpStatusCode.OK, "List of categories.", res);
+        var totalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize);
+        return new PagedResponse<List<GetCategoryDto>>()
+        {
+            Data = res,
+            Page = filter.Page,
+            PageSize = filter.PageSize,
+            TotalRecords = totalRecords,
+            TotalPages = totalPages
+        };
     }
 
     public async Task<ApiResponse<int>> GetAmountOfCategorysAsync(CategoryFilter filter)
