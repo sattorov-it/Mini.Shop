@@ -1,65 +1,46 @@
+using System.Security.Claims;
 using Application.DTOs;
+using Application.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
-using Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController : ControllerBase
+public class AuthController(
+    UserManager<AppUser> userManager,
+    SignInManager<AppUser> signInManager,
+    IJwtTokenService tokenService,
+    ApplicationDbContext db) : ControllerBase
 {
-    private readonly ApplicationDbContext _db;
-    private readonly TokenService _tokenService;
-    private readonly PasswordHasher<AppUser> _hasher = new();
-
-    public AuthController(ApplicationDbContext db, TokenService tokenService)
-    {
-        _db = db;
-        _tokenService = tokenService;
-    }
-
     [HttpPost("register")]
-    public async Task<IActionResult> Register(AuthRequest request)
+    public async Task<IActionResult> Register(RegisterDto dto)
     {
-        if (string.IsNullOrWhiteSpace(request.Username) ||
-            string.IsNullOrWhiteSpace(request.Password))
-            return BadRequest(new { message = "Username и Password обязательны" });
+        var user = new AppUser { UserName = dto.Email, Email = dto.Email };
+        var result = await userManager.CreateAsync(user, dto.Password);
+        if (!result.Succeeded)
+            return BadRequest(result.Errors);
 
-        var exists = await _db.AppUsers.AnyAsync(u => u.Username == request.Username);
-        if (exists)
-            return Conflict(new { message = "Такой пользователь уже существует" });
-
-        var user = new AppUser { Username = request.Username };
-        user.PasswordHash = _hasher.HashPassword(user, request.Password);
-
-        _db.AppUsers.Add(user);
-        await _db.SaveChangesAsync();
-
+        await userManager.AddToRoleAsync(user, "Customer");
         return Ok(new { message = "Регистрация прошла успешно" });
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login(AuthRequest request)
+    public async Task<IActionResult> Login(LoginDto dto)
     {
-        if (string.IsNullOrWhiteSpace(request.Username) ||
-            string.IsNullOrWhiteSpace(request.Password))
-            return BadRequest(new { message = "Username и Password обязательны" });
-
-        var user = await _db.AppUsers.FirstOrDefaultAsync(u => u.Username == request.Username);
+        var user = await userManager.FindByEmailAsync(dto.Email);
         if (user is null)
-            return Unauthorized(new { message = "Неверное имя пользователя или пароль" });
+            return Unauthorized(new { message = "Неверный email или пароль" });
 
-        var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
-        if (result == PasswordVerificationResult.Failed)
-            return Unauthorized(new { message = "Неверное имя пользователя или пароль" });
+        var result = await signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
+        if (!result.Succeeded)
+            return Unauthorized(new { message = "Неверный email или пароль" });
 
-        var token = _tokenService.CreateToken(user);
-        return Ok(new AuthResponse { Token = token });
+        return Ok(await tokenService.GenerateToken(user));
     }
 
     [Authorize]
@@ -67,5 +48,67 @@ public class AuthController : ControllerBase
     public IActionResult Logout()
     {
         return Ok(new { message = "Вы вышли из системы. Удалите токен на клиенте." });
+    }
+
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordDto dto)
+    {
+        var user = await userManager.FindByEmailAsync(dto.Email);
+        if (user is not null)
+        {
+            var token = await userManager.GeneratePasswordResetTokenAsync(user);
+            db.Emails.Add(new EmailMessage
+            {
+                To = dto.Email,
+                Subject = "Сброс пароля",
+                Body = $"<p>UserId: {user.Id}</p><p>Token: {token}</p>"
+            });
+            await db.SaveChangesAsync();
+        }
+
+        return Ok(new { message = "Если такой email есть, письмо отправлено" });
+    }
+
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordDto dto)
+    {
+        var user = await userManager.FindByIdAsync(dto.UserId);
+        if (user is null)
+            return BadRequest(new { message = "Неверный запрос" });
+
+        var result = await userManager.ResetPasswordAsync(user, dto.Token, dto.NewPassword);
+        if (!result.Succeeded)
+            return BadRequest(result.Errors);
+
+        return Ok(new { message = "Пароль изменён" });
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("assign-role")]
+    public async Task<IActionResult> AssignRole(
+        AssignRoleDto dto,
+        [FromServices] RoleManager<IdentityRole> roleManager)
+    {
+        var user = await userManager.FindByEmailAsync(dto.Email);
+        if (user is null || !await roleManager.RoleExistsAsync(dto.Role))
+            return BadRequest(new { message = "Пользователь или роль не найдены" });
+
+        var result = await userManager.AddToRoleAsync(user, dto.Role);
+        if (!result.Succeeded)
+            return BadRequest(result.Errors);
+
+        return Ok(new { message = "Роль назначена" });
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("add-sales")]
+    public async Task<IActionResult> AddSales(string email)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+        if (user is null)
+            return NotFound(new { message = "Пользователь не найден" });
+
+        await userManager.AddClaimAsync(user, new Claim("Department", "Sales"));
+        return Ok(new { message = "Пользователь добавлен в Sales" });
     }
 }

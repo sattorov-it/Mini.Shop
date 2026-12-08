@@ -25,18 +25,21 @@ public class CategoriesController(ICategoryService categoryService) : Controller
         return await service.GetCategoryAsync(id);
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPost]
     public async Task<ApiResponse<bool>> AddCategory(CreateCategoryDto dto)
     {
         return await service.AddCategoryAsync(dto);
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateCategory(UpdateCategoryDto dto)
     {
         return await service.UpdateCategoryAsync(dto);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeleteCategory(int id)
     {

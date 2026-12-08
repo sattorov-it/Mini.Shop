@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\WebAPI\\WebAPI.csproj": {}
+    "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\WebAPI\\WebAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj": {
+    "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj",
+        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj",
         "projectName": "Application",
-        "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj",
+        "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj",
         "packagesPath": "C:\\Users\\Vali\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\obj\\",
+        "outputPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Vali\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,8 +27,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj"
+              "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj"
               }
             }
           }
@@ -43,7 +43,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -65,7 +65,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.303/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -343,14 +343,14 @@
         }
       }
     },
-    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj": {
+    "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\Vali\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Vali\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -378,12 +378,18 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -400,7 +406,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.303/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -678,14 +684,14 @@
         }
       }
     },
-    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\Infractructure.csproj": {
+    "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Infractructure\\Infractructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\Infractructure.csproj",
+        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Infractructure\\Infractructure.csproj",
         "projectName": "Infractructure",
-        "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\Infractructure.csproj",
+        "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Infractructure\\Infractructure.csproj",
         "packagesPath": "C:\\Users\\Vali\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\obj\\",
+        "outputPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Infractructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Vali\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -701,11 +707,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj": {
-                "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj"
+              "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj": {
+                "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj"
               },
-              "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Domain\\Domain.csproj"
+              "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Domain\\Domain.csproj"
               }
             }
           }
@@ -720,7 +726,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -730,6 +736,14 @@
             "Dapper": {
               "target": "Package",
               "version": "[2.1.89, )"
+            },
+            "MailKit": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.4, )"
             },
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
@@ -766,7 +780,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.303/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1044,14 +1058,14 @@
         }
       }
     },
-    "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\WebAPI\\WebAPI.csproj": {
+    "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\WebAPI\\WebAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\WebAPI\\WebAPI.csproj",
+        "projectUniqueName": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\WebAPI\\WebAPI.csproj",
         "projectName": "WebAPI",
-        "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\WebAPI\\WebAPI.csproj",
+        "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\WebAPI\\WebAPI.csproj",
         "packagesPath": "C:\\Users\\Vali\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\WebAPI\\obj\\",
+        "outputPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\WebAPI\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Vali\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1067,11 +1081,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj": {
-                "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Application\\Application.csproj"
+              "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj": {
+                "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Application\\Application.csproj"
               },
-              "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\Infractructure.csproj": {
-                "projectPath": "C:\\Users\\Vali\\Desktop\\My Project\\MiniShop.Net\\Infractructure\\Infractructure.csproj"
+              "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Infractructure\\Infractructure.csproj": {
+                "projectPath": "C:\\Users\\Vali\\Desktop\\MiniShop.Net\\Infractructure\\Infractructure.csproj"
               }
             }
           }
@@ -1086,7 +1100,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -1106,6 +1120,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.4, )"
+            },
+            "Quartz.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[3.*, )"
             },
             "Serilog.AspNetCore": {
               "target": "Package",
@@ -1139,7 +1157,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.303/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

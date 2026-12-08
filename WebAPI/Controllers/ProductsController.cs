@@ -32,18 +32,21 @@ public class ProductsController(IProductService productService) : ControllerBase
         return await service.GetProductsAsync(filter);
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPost]
     public async Task<ApiResponse<bool>> AddProduct(CreateProductDto dto)
     {
         return await service.AddProductsAsync(dto);
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateProduct(UpdateProductDto dto)
     {
         return await service.UpdateProductsAsync(dto);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeleteProduct(int id)
     {
@@ -80,6 +83,7 @@ public class ProductsController(IProductService productService) : ControllerBase
         return await service.GetAveragePriceOfProductByCategoryAsync(categoryId);
     }
 
+    [Authorize(Policy = "SalesOnly")]
     [HttpGet("total-price")]
     public async Task<ApiResponse<decimal>> GetTotalPrice()
     {

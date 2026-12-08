@@ -13,6 +13,7 @@
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.0",
           "Microsoft.AspNetCore.OpenApi": "10.0.11",
           "Microsoft.EntityFrameworkCore.Design": "10.0.4",
+          "Quartz.Extensions.Hosting": "3.22.13",
           "Serilog.AspNetCore": "10.0.0",
           "Serilog.Sinks.File": "7.0.0",
           "Swashbuckle.AspNetCore": "10.3.1"
@@ -37,6 +38,17 @@
           }
         }
       },
+      "MailKit/5.0.0": {
+        "dependencies": {
+          "MimeKit.Core": "5.0.0"
+        },
+        "runtime": {
+          "lib/net10.0/MailKit.dll": {
+            "assemblyVersion": "5.0.0.0",
+            "fileVersion": "5.0.0.0"
+          }
+        }
+      },
       "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.0": {
         "dependencies": {
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.0.1"
@@ -45,6 +57,17 @@
           "lib/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll": {
             "assemblyVersion": "10.0.0.0",
             "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.4": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.4"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": {
+            "assemblyVersion": "10.0.4.0",
+            "fileVersion": "10.0.426.12010"
           }
         }
       },
@@ -485,6 +508,14 @@
           }
         }
       },
+      "MimeKit.Core/5.0.0": {
+        "runtime": {
+          "lib/net10.0/MimeKit.Core.dll": {
+            "assemblyVersion": "5.0.0.0",
+            "fileVersion": "5.0.0.0"
+          }
+        }
+      },
       "Mono.TextTemplating/3.0.0": {
         "dependencies": {
           "System.CodeDom": "6.0.0"
@@ -522,6 +553,36 @@
           "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll": {
             "assemblyVersion": "10.0.3.0",
             "fileVersion": "10.0.3.0"
+          }
+        }
+      },
+      "Quartz/3.22.13": {
+        "runtime": {
+          "lib/net10.0/Quartz.dll": {
+            "assemblyVersion": "3.22.13.0",
+            "fileVersion": "3.22.13.0"
+          }
+        }
+      },
+      "Quartz.Extensions.DependencyInjection/3.22.13": {
+        "dependencies": {
+          "Quartz": "3.22.13"
+        },
+        "runtime": {
+          "lib/net10.0/Quartz.Extensions.DependencyInjection.dll": {
+            "assemblyVersion": "3.22.13.0",
+            "fileVersion": "3.22.13.0"
+          }
+        }
+      },
+      "Quartz.Extensions.Hosting/3.22.13": {
+        "dependencies": {
+          "Quartz.Extensions.DependencyInjection": "3.22.13"
+        },
+        "runtime": {
+          "lib/net10.0/Quartz.Extensions.Hosting.dll": {
+            "assemblyVersion": "3.22.13.0",
+            "fileVersion": "3.22.13.0"
           }
         }
       },
@@ -758,6 +819,9 @@
         }
       },
       "Domain/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.4"
+        },
         "runtime": {
           "Domain.dll": {
             "assemblyVersion": "1.0.0.0",
@@ -770,6 +834,8 @@
           "Application": "1.0.0",
           "Dapper": "2.1.89",
           "Domain": "1.0.0",
+          "MailKit": "5.0.0",
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.4",
           "Npgsql": "10.0.3",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3",
           "System.IdentityModel.Tokens.Jwt": "8.23.0"
@@ -803,12 +869,26 @@
       "path": "humanizer.core/2.14.1",
       "hashPath": "humanizer.core.2.14.1.nupkg.sha512"
     },
+    "MailKit/5.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-PG6hnsklTzd/iK9A6j03OxDOas9mh8zOBkbPzcsLmFOODE8Hw3HTy7HAKiJvVHXNpKc3/KMVG/4QvOAKCBbGhA==",
+      "path": "mailkit/5.0.0",
+      "hashPath": "mailkit.5.0.0.nupkg.sha512"
+    },
     "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.0": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-0BgDfT1GoZnzjJOBwx5vFMK5JtqsTEas9pCEwd1/KKxNUAqFmreN60WeUoF+CsmSd9tOQuqWedvdBo/QqHuNTQ==",
       "path": "microsoft.aspnetcore.authentication.jwtbearer/10.0.0",
       "hashPath": "microsoft.aspnetcore.authentication.jwtbearer.10.0.0.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-xcuRo8Ubxwf3xay2z7mD3b3TmEnvMhSLzvfx5cqmk3V10oxTDqgIyZ8C5qav+iAc27In/TXteSJ6kS2iZpah7w==",
+      "path": "microsoft.aspnetcore.identity.entityframeworkcore/10.0.4",
+      "hashPath": "microsoft.aspnetcore.identity.entityframeworkcore.10.0.4.nupkg.sha512"
     },
     "Microsoft.AspNetCore.OpenApi/10.0.11": {
       "type": "package",
@@ -957,6 +1037,13 @@
       "path": "microsoft.visualstudio.solutionpersistence/1.0.52",
       "hashPath": "microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512"
     },
+    "MimeKit.Core/5.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0RLaVyex/BjUGqiw9xtGwzyCMaBcsu33Rth61bDCeVeQaaQK7tjcy4TA+nHKTqwUdp4OGd+gnhuq2fuR+c20qA==",
+      "path": "mimekit.core/5.0.0",
+      "hashPath": "mimekit.core.5.0.0.nupkg.sha512"
+    },
     "Mono.TextTemplating/3.0.0": {
       "type": "package",
       "serviceable": true,
@@ -984,6 +1071,27 @@
       "sha512": "sha512-IPGrrZnRkuW7OlHDhUESZz4G5DLkW7Nej/O3Cx+0iTsgyU5XJxBgpsvTHLloo3WWuAKKbDHXBvWPVkX1deRh1Q==",
       "path": "npgsql.entityframeworkcore.postgresql/10.0.3",
       "hashPath": "npgsql.entityframeworkcore.postgresql.10.0.3.nupkg.sha512"
+    },
+    "Quartz/3.22.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DDw7lKvtriiaqggaIO2Tn1JK6p4c4ThDBtGga196Iw1g7mm1FL4BfmpKcVSmQoolTyFYpoRRO5vUXXNDjyEsTQ==",
+      "path": "quartz/3.22.13",
+      "hashPath": "quartz.3.22.13.nupkg.sha512"
+    },
+    "Quartz.Extensions.DependencyInjection/3.22.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-IJdJY+kXNHuHszZw/X4afK6+dz3c2zszkIB9LkCjVhAk+uJq2lSyprpgADt7/nzBUroQreB2lfC2KR9ug7iZQA==",
+      "path": "quartz.extensions.dependencyinjection/3.22.13",
+      "hashPath": "quartz.extensions.dependencyinjection.3.22.13.nupkg.sha512"
+    },
+    "Quartz.Extensions.Hosting/3.22.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-9j/B+l9FZ8ozCUeGVcdOiP2Qb1V8ByaGxoprBRDXyZeIv9gi1sCPMkDYeZzoeMXlimmm2F6UO/xb8xefO4XfBg==",
+      "path": "quartz.extensions.hosting/3.22.13",
+      "hashPath": "quartz.extensions.hosting.3.22.13.nupkg.sha512"
     },
     "Serilog/4.3.0": {
       "type": "package",

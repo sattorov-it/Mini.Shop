@@ -1,16 +1,20 @@
 using Domain.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<AppUser>(options)
 {
     public DbSet<Category> Categories { get; set; }
     public DbSet<Products> Products { get; set; }
-    public DbSet<AppUser> AppUsers { get; set; }
+    public DbSet<EmailMessage> Emails { get; set; }
+    public DbSet<Report> Reports { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<Category>()
             .HasIndex(c => c.Name)
             .IsUnique();
@@ -27,9 +31,5 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
         modelBuilder.Entity<Products>()
             .HasIndex(p => p.CategoryId);
-
-        modelBuilder.Entity<AppUser>()
-            .HasIndex(x => x.Username)
-            .IsUnique();
     }
 }
