@@ -20,7 +20,7 @@ public class AuthController(
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
     {
-        var user = new AppUser { UserName = dto.Email, Email = dto.Email };
+        var user = new AppUser { UserName = dto.Username, Email = dto.Email };
         var result = await userManager.CreateAsync(user, dto.Password);
         if (!result.Succeeded)
             return BadRequest(result.Errors);
@@ -32,13 +32,13 @@ public class AuthController(
     [HttpPost("login")]
     public async Task<IActionResult> Login(LoginDto dto)
     {
-        var user = await userManager.FindByEmailAsync(dto.Email);
+        var user = await userManager.FindByNameAsync(dto.Username);
         if (user is null)
-            return Unauthorized(new { message = "Неверный email или пароль" });
+            return Unauthorized(new { message = "Неверное имя пользователя или пароль" });
 
         var result = await signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
         if (!result.Succeeded)
-            return Unauthorized(new { message = "Неверный email или пароль" });
+            return Unauthorized(new { message = "Неверное имя пользователя или пароль" });
 
         return Ok(await tokenService.GenerateToken(user));
     }
@@ -110,5 +110,15 @@ public class AuthController(
 
         await userManager.AddClaimAsync(user, new Claim("Department", "Sales"));
         return Ok(new { message = "Пользователь добавлен в Sales" });
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("send-message")]
+    public async Task<IActionResult> SendMessage(
+    SendMessageDto dto,
+    [FromServices] IEmailSender emailSender)
+    {
+        await emailSender.SendEmailAsync(dto.To, dto.Subject, dto.Message);
+        return Ok(new { message = "Сообщение отправлено" });
     }
 }
