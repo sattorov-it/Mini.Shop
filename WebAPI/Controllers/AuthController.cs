@@ -36,7 +36,10 @@ public class AuthController(
         if (user is null)
             return Unauthorized(new { message = "Неверное имя пользователя или пароль" });
 
-        var result = await signInManager.CheckPasswordSignInAsync(user, dto.Password, false);
+        var result = await signInManager.CheckPasswordSignInAsync(user, dto.Password, true);
+        if (result.IsLockedOut)
+            return StatusCode(423, new { message = "Аккаунт заблокирован. Попробуйте позже." });
+
         if (!result.Succeeded)
             return Unauthorized(new { message = "Неверное имя пользователя или пароль" });
 
@@ -110,15 +113,5 @@ public class AuthController(
 
         await userManager.AddClaimAsync(user, new Claim("Department", "Sales"));
         return Ok(new { message = "Пользователь добавлен в Sales" });
-    }
-
-    [Authorize(Roles = "Admin")]
-    [HttpPost("send-message")]
-    public async Task<IActionResult> SendMessage(
-    SendMessageDto dto,
-    [FromServices] IEmailSender emailSender)
-    {
-        await emailSender.SendEmailAsync(dto.To, dto.Subject, dto.Message);
-        return Ok(new { message = "Сообщение отправлено" });
     }
 }

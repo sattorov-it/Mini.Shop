@@ -14,6 +14,7 @@ public class ApiResponse<T>
         Message = message;
         Data = data;
     }
+
     public ApiResponse(HttpStatusCode statusCode, string message)
     {
         StatusCode = statusCode;

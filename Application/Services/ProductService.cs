@@ -5,62 +5,68 @@ using Application.Responses;
 using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace Application.Services;
 
-public class ProductService(IProductRepository productRepository) : IProductService
+public class ProductService(IProductRepository productRepository, IMemoryCache memoryCache) : IProductService
 {
     private IProductRepository repository = productRepository;
+    private IMemoryCache cache = memoryCache;
+
+    private MemoryCacheEntryOptions options = new()
+    {
+        SlidingExpiration = TimeSpan.FromMinutes(2),
+        AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(30),
+        Priority = CacheItemPriority.High
+    };
 
     public async Task<ApiResponse<bool>> AddProductsAsync(CreateProductDto dto)
     {
-        var product = new Products()
-        {
-            Name = dto.Name,
-            Price = dto.Price,
-            CategoryId = dto.CategoryId
-        };
+        var product = new Products() { Name = dto.Name, Price = dto.Price, CategoryId = dto.CategoryId };
         var res = await repository.AddProductsAsync(product);
-        return res == true
-        ? new ApiResponse<bool>(HttpStatusCode.OK, "Added!", res)
-        : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not added.", res);
+        cache.Remove("products:total-price");
+        return res
+            ? new ApiResponse<bool>(HttpStatusCode.OK, "Added!", res)
+            : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not added.", res);
     }
 
     public async Task<ApiResponse<bool>> UpdateProductsAsync(UpdateProductDto dto)
     {
-        var product = new Products()
-        {
-            Id = dto.Id,
-            Name = dto.Name,
-            Price = dto.Price,
-            CategoryId = dto.CategoryId
-        };
+        var product = new Products() { Id = dto.Id, Name = dto.Name, Price = dto.Price, CategoryId = dto.CategoryId };
         var res = await repository.UpdateProductsAsync(product);
-        return res == true
-        ? new ApiResponse<bool>(HttpStatusCode.OK, "Updated!", res)
-        : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not updated.", res);
+        cache.Remove($"product:{dto.Id}");
+        cache.Remove("products:total-price");
+        return res
+            ? new ApiResponse<bool>(HttpStatusCode.OK, "Updated!", res)
+            : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not updated.", res);
     }
 
     public async Task<ApiResponse<bool>> DeleteProductsAsync(int id)
     {
         var res = await repository.DeleteProductsAsync(id);
-        return res == true
-        ? new ApiResponse<bool>(HttpStatusCode.OK, "Deleted!", res)
-        : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not deleted.", res);
+        cache.Remove($"product:{id}");
+        cache.Remove("products:total-price");
+        return res
+            ? new ApiResponse<bool>(HttpStatusCode.OK, "Deleted!", res)
+            : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Not deleted.", res);
     }
 
     public async Task<ApiResponse<GetProductDto>> GetProductsAsync(int id)
     {
-        var res = await repository.GetProductsAsync(id);
-        return res != null
-        ? new ApiResponse<GetProductDto>(HttpStatusCode.OK, "Product with given id.", new GetProductDto()
+        var key = $"product:{id}";
+
+        if (!cache.TryGetValue(key, out GetProductDto? dto))
         {
-            Id = res.Id,
-            Name = res.Name,
-            Price = res.Price,
-            CategoryId = res.CategoryId
-        })
-        : new ApiResponse<GetProductDto>(HttpStatusCode.NotFound, "No product with given id.");
+            var res = await repository.GetProductsAsync(id);
+            if (res.Id == 0)
+                return new ApiResponse<GetProductDto>(HttpStatusCode.NotFound, "No product with given id.");
+
+            dto = new GetProductDto() { Id = res.Id, Name = res.Name, Price = res.Price, CategoryId = res.CategoryId };
+            cache.Set(key, dto, options);
+        }
+
+        return new ApiResponse<GetProductDto>(HttpStatusCode.OK, "Product with given id.", dto!);
     }
 
     public async Task<PagedResponse<List<GetProductDto>>> GetProductsAsync(ProductFilter? filter)
@@ -77,14 +83,14 @@ public class ProductService(IProductRepository productRepository) : IProductServ
             Price = v.Price,
             CategoryId = v.CategoryId
         }).ToList();
-        var totalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize);
+
         return new PagedResponse<List<GetProductDto>>()
         {
             Data = res,
             Page = filter.Page,
             PageSize = filter.PageSize,
             TotalRecords = totalRecords,
-            TotalPages = totalPages
+            TotalPages = (int)Math.Ceiling(totalRecords / (double)filter.PageSize)
         };
     }
 
@@ -133,7 +139,12 @@ public class ProductService(IProductRepository productRepository) : IProductServ
 
     public async Task<ApiResponse<decimal>> GetTotalPriceOfProductsAsync()
     {
-        var res = await repository.GetTotalPriceOfProductsAsync();
-        return new ApiResponse<decimal>(HttpStatusCode.OK, "Total price of products.", res);
+        if (!cache.TryGetValue("products:total-price", out decimal total))
+        {
+            total = await repository.GetTotalPriceOfProductsAsync();
+            cache.Set("products:total-price", total, options);
+        }
+
+        return new ApiResponse<decimal>(HttpStatusCode.OK, "Total price of products.", total);
     }
 }

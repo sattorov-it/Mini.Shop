@@ -80,9 +80,13 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("SalesOnly", policy => policy.RequireClaim("Department", "Sales"));
 });
 
+builder.Services.AddMemoryCache();
+
 builder.Services.AddHostedService<StartupLoggerService>();
 builder.Services.AddHostedService<TimedWorker>();
 builder.Services.AddHostedService<EmailSenderWorker>();
+
+var tajikTime = TimeZoneInfo.FindSystemTimeZoneById("Asia/Dushanbe");
 
 builder.Services.AddQuartz(q =>
 {
@@ -92,7 +96,15 @@ builder.Services.AddQuartz(q =>
     q.AddTrigger(opts => opts
         .ForJob(jobKey)
         .WithIdentity("ReportGenerationJob-trigger")
-        .WithCronSchedule("0 0 2 * * ?"));
+        .WithCronSchedule("0 0 2 * * ?", x => x.InTimeZone(tajikTime)));
+
+    var emailJobKey = new JobKey(nameof(ScheduledEmailJob));
+    q.AddJob<ScheduledEmailJob>(opts => opts.WithIdentity(emailJobKey));
+
+    q.AddTrigger(opts => opts
+        .ForJob(emailJobKey)
+        .WithIdentity("ScheduledEmailJob-trigger")
+        .WithCronSchedule("0 30 13 * * ?", x => x.InTimeZone(tajikTime)));
 });
 
 builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);

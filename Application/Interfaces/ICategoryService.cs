@@ -1,6 +1,7 @@
 using Application.DTOs;
 using Application.Responses;
 using Domain.Filters;
+
 namespace Application.Interfaces;
 
 public interface ICategoryService
