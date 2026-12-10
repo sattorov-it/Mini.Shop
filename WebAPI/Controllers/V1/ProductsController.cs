@@ -1,18 +1,22 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responses;
+using Asp.Versioning;
 using Domain.Filters;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebAPI.Controllers;
+namespace WebAPI.Controllers.V1;
 [Authorize]
 [ApiController]
-[Route("api/[controller]")]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/[controller]")]
 public class ProductsController(IProductService productService) : ControllerBase
 {
     private IProductService service = productService;
 
+    [EnableCors("PublicRead")]
     [HttpGet]
     public async Task<PagedResponse<List<GetProductDto>>> GetProducts([FromQuery] ProductFilter filter)
     {
@@ -46,6 +50,7 @@ public class ProductsController(IProductService productService) : ControllerBase
         return await service.UpdateProductsAsync(dto);
     }
 
+    [DisableCors]
     [Authorize(Roles = "Admin")]
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeleteProduct(int id)
